@@ -3,7 +3,7 @@ import { htmlEntitiesTable } from './HtmlEntitiesTable.js'
 export function escapeHtml(text: string) {
 	return text.replaceAll(
 		/[&<>"']/g,
-		(char) => htmlEscapeLookup[char]
+		(char) => htmlEscapeLookup[char] ?? char
 	)
 }
 
@@ -26,12 +26,28 @@ export function unescapeHtml(escapedText: string, options?: UnescapeHtmlOptions)
 				// Parse as hexadecimal character string
 				const hexString = escapeCode.substring(3, escapeCode.length - 1)
 
+				if (!/^[0-9a-fA-F]+$/.test(hexString)) {
+					if (options?.strict) {
+						throw new Error(`Couldn't unescape invalid numeric escape code '${escapeCode}'`)
+					} else {
+						return escapeCode
+					}
+				}
+
 				codepoint = parseInt(hexString, 16)
 			} else {
 				// Parse as decimal character string
 				const decimalString = escapeCode.substring(2, escapeCode.length - 1)
 
-				codepoint = parseInt(decimalString)
+				if (!/^[0-9]+$/.test(decimalString)) {
+					if (options?.strict) {
+						throw new Error(`Couldn't unescape invalid numeric escape code '${escapeCode}'`)
+					} else {
+						return escapeCode
+					}
+				}
+
+				codepoint = parseInt(decimalString, 10)
 			}
 
 			if (isNaN(codepoint)) {
@@ -80,8 +96,8 @@ export function unescapeHtml(escapedText: string, options?: UnescapeHtmlOptions)
 	)
 }
 
-export { htmlEntitiesTable } from './HtmlEntitiesTable.js'
+export { htmlEntitiesTable, type HtmlEntitiesTableElement } from './HtmlEntitiesTable.js'
 
-interface UnescapeHtmlOptions {
+export interface UnescapeHtmlOptions {
 	strict?: boolean
 }
