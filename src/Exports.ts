@@ -58,9 +58,9 @@ export function unescapeHtml(escapedText: string, options?: UnescapeHtmlOptions)
 				}
 			}
 
-			if (codepoint < 0 || codepoint > 1114111) {
+			if (codepoint < 0 || codepoint > 0x10FFFF || (codepoint >= 0xD800 && codepoint <= 0xDFFF)) {
 				if (options?.strict) {
-					throw new Error(`Codepoint ${codepoint} is outside the accepted range of 0 to 1114111 (inclusive)`)
+					throw new Error(`Codepoint ${codepoint} is not a valid Unicode scalar value (must be in the range 0 to 0x10FFFF, excluding the surrogate range 0xD800 to 0xDFFF)`)
 				} else {
 					return escapeCode
 				}

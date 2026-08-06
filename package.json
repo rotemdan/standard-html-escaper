@@ -1,6 +1,6 @@
 {
 	"name": "standard-html-escaper",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "Fully standards-compliant HTML escape and unescape methods. Handles all named entities and numeric escape code patterns specified in the standard.",
 	"author": "Rotem Dan",
 	"license": "MIT",
@@ -29,6 +29,6 @@
 	},
 	"dependencies": {},
 	"devDependencies": {
-		"@types/node": "^26.1.1"
+		"@types/node": "^26.1.2"
 	}
 }
