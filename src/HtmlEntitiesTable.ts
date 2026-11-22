@@ -1,3 +1,8 @@
+// A transcription of the character reference list published by the WHATWG at
+// https://html.spec.whatwg.org/entities.json. The published list is mirrored in
+// this repository at `reference/entities.json`, and
+// `tests/HtmlEntitiesTable.test.ts` compares this object with that mirror entry
+// by entry, so a divergence between the two is reported by the test suite.
 export const htmlEntitiesTable: Record<string, HtmlEntitiesTableElement> = {
 	"&AElig": { "codepoints": [198], "characters": "\u00C6" },
 	"&AElig;": { "codepoints": [198], "characters": "\u00C6" },

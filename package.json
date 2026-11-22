@@ -1,7 +1,7 @@
 {
 	"name": "standard-html-escaper",
-	"version": "0.2.1",
-	"description": "Fully standards-compliant HTML escape and unescape methods. Handles all named entities and numeric escape code patterns specified in the standard.",
+	"version": "0.3.0",
+	"description": "Standards-compliant HTML escape and unescape methods. Handles all named entities and numeric escape code patterns specified in the standard.",
 	"author": "Rotem Dan",
 	"license": "MIT",
 	"keywords": [
@@ -25,10 +25,11 @@
 		"README.md"
 	],
 	"scripts": {
-		"test": "node dist/Test.js"
+		"test": "vitest",
+		"test-manual": "node dist/Test.js"
 	},
-	"dependencies": {},
 	"devDependencies": {
-		"@types/node": "^26.1.2"
+		"@types/node": "^26.6.6",
+		"vitest": "~5.1.1"
 	}
 }

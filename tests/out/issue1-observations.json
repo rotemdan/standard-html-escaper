@@ -1,0 +1,261 @@
+{
+	"numeric &#128;": {
+		"input": "&#128;",
+		"output": "",
+		"codepoints": [
+			"0080"
+		]
+	},
+	"numeric &#146;": {
+		"input": "&#146;",
+		"output": "",
+		"codepoints": [
+			"0092"
+		]
+	},
+	"numeric &#150;": {
+		"input": "&#150;",
+		"output": "",
+		"codepoints": [
+			"0096"
+		]
+	},
+	"numeric &#x9a;": {
+		"input": "&#x9a;",
+		"output": "",
+		"codepoints": [
+			"009A"
+		]
+	},
+	"numeric &#0;": {
+		"input": "&#0;",
+		"output": "\u0000",
+		"codepoints": [
+			"0000"
+		]
+	},
+	"numeric &#x81;": {
+		"input": "&#x81;",
+		"output": "",
+		"codepoints": [
+			"0081"
+		]
+	},
+	"numeric &#xD800;": {
+		"input": "&#xD800;",
+		"output": "&#xD800;",
+		"codepoints": [
+			"0026",
+			"0023",
+			"0078",
+			"0044",
+			"0038",
+			"0030",
+			"0030",
+			"003B"
+		]
+	},
+	"numeric &#x110000;": {
+		"input": "&#x110000;",
+		"output": "&#x110000;",
+		"codepoints": [
+			"0026",
+			"0023",
+			"0078",
+			"0031",
+			"0031",
+			"0030",
+			"0030",
+			"0030",
+			"0030",
+			"003B"
+		]
+	},
+	"numeric &#xFFFF;": {
+		"input": "&#xFFFF;",
+		"output": "￿",
+		"codepoints": [
+			"FFFF"
+		]
+	},
+	"numeric &#xFDD0;": {
+		"input": "&#xFDD0;",
+		"output": "﷐",
+		"codepoints": [
+			"FDD0"
+		]
+	},
+	"numeric &#13;": {
+		"input": "&#13;",
+		"output": "\r",
+		"codepoints": [
+			"000D"
+		]
+	},
+	"numeric &#9;": {
+		"input": "&#9;",
+		"output": "\t",
+		"codepoints": [
+			"0009"
+		]
+	},
+	"numeric &#000080;": {
+		"input": "&#000080;",
+		"output": "P",
+		"codepoints": [
+			"0050"
+		]
+	},
+	"named &copy 2024": {
+		"input": "&copy 2024",
+		"output": "&copy 2024",
+		"codepoints": [
+			"0026",
+			"0063",
+			"006F",
+			"0070",
+			"0079",
+			"0020",
+			"0032",
+			"0030",
+			"0032",
+			"0034"
+		]
+	},
+	"named &copy;": {
+		"input": "&copy;",
+		"output": "©",
+		"codepoints": [
+			"00A9"
+		]
+	},
+	"named &amp": {
+		"input": "&amp",
+		"output": "&amp",
+		"codepoints": [
+			"0026",
+			"0061",
+			"006D",
+			"0070"
+		]
+	},
+	"named &amp;": {
+		"input": "&amp;",
+		"output": "&",
+		"codepoints": [
+			"0026"
+		]
+	},
+	"named &notit;": {
+		"input": "&notit;",
+		"output": "&notit;",
+		"codepoints": [
+			"0026",
+			"006E",
+			"006F",
+			"0074",
+			"0069",
+			"0074",
+			"003B"
+		]
+	},
+	"named &notin;": {
+		"input": "&notin;",
+		"output": "∉",
+		"codepoints": [
+			"2209"
+		]
+	},
+	"named &not": {
+		"input": "&not",
+		"output": "&not",
+		"codepoints": [
+			"0026",
+			"006E",
+			"006F",
+			"0074"
+		]
+	},
+	"named &nbsp": {
+		"input": "&nbsp",
+		"output": "&nbsp",
+		"codepoints": [
+			"0026",
+			"006E",
+			"0062",
+			"0073",
+			"0070"
+		]
+	},
+	"named &AElig": {
+		"input": "&AElig",
+		"output": "&AElig",
+		"codepoints": [
+			"0026",
+			"0041",
+			"0045",
+			"006C",
+			"0069",
+			"0067"
+		]
+	},
+	"named &foo": {
+		"input": "&foo",
+		"output": "&foo",
+		"codepoints": [
+			"0026",
+			"0066",
+			"006F",
+			"006F"
+		]
+	},
+	"named &copy": {
+		"input": "&copy",
+		"output": "&copy",
+		"codepoints": [
+			"0026",
+			"0063",
+			"006F",
+			"0070",
+			"0079"
+		]
+	},
+	"strict numeric 0x80": {
+		"input": "&#128;",
+		"output": "",
+		"codepoints": [
+			"0080"
+		]
+	},
+	"strict named without semicolon": {
+		"input": "&copy",
+		"output": "&copy",
+		"codepoints": [
+			"0026",
+			"0063",
+			"006F",
+			"0070",
+			"0079"
+		]
+	},
+	"strict unknown": {
+		"input": "&foo;",
+		"error": "Error: Couldn't unescape unrecognized escape code '&foo;'"
+	},
+	"strict prose ampersand": {
+		"input": "AT&T and Bob;",
+		"error": "Error: Couldn't unescape unrecognized escape code '&T and Bob;'"
+	},
+	"strict malformed numeric": {
+		"input": "&#abc;",
+		"error": "Error: Couldn't unescape invalid numeric escape code '&#abc;'"
+	},
+	"strict bare numeric introducer": {
+		"input": "&#",
+		"output": "&#",
+		"codepoints": [
+			"0026",
+			"0023"
+		]
+	}
+}
